@@ -18,33 +18,33 @@
     <div class="login-card">
       <div class="login-logo">
         <span style="font-size:2.5rem;">🏙️</span>
-        <h1 class="login-title">SmartCity Admin</h1>
-        <p class="login-sub">City Issue Management Portal</p>
+        <h1 class="login-title" data-i18n="admin.loginTitle">SmartCity Admin</h1>
+        <p class="login-sub" data-i18n="admin.loginSubtitle">City Issue Management Portal</p>
       </div>
       <form id="loginForm" class="login-form">
         <div class="form-group">
-          <label class="form-label" for="loginUser">Admin ID or Username</label>
+          <label class="form-label" for="loginUser" data-i18n="admin.loginUserLabel">Admin ID or Username</label>
           <div class="input-wrap">
             <span class="input-icon">🪪</span>
-            <input type="text" id="loginUser" class="form-input" placeholder="e.g. ADM-ABC123 or your username" required />
+            <input type="text" id="loginUser" class="form-input" data-i18n-placeholder="admin.loginUserPlaceholder" placeholder="e.g. ADM-ABC123 or your username" required />
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="loginPass">Password</label>
+          <label class="form-label" for="loginPass" data-i18n="admin.loginPassLabel">Password</label>
           <div class="input-wrap">
             <span class="input-icon">🔒</span>
-            <input type="password" id="loginPass" class="form-input" placeholder="Enter password" required />
+            <input type="password" id="loginPass" class="form-input" data-i18n-placeholder="admin.loginPassPlaceholder" placeholder="Enter password" required />
             <button type="button" class="toggle-pass" id="togglePass">👁️</button>
           </div>
         </div>
         <div class="login-error" id="loginError" style="display:none;"></div>
         <button type="submit" class="submit-btn login-btn" id="loginBtn">
-          <span class="btn-text">Sign In</span>
+          <span class="btn-text" data-i18n="admin.signIn">Sign In</span>
           <span class="btn-icon">→</span>
         </button>
-        <p class="login-hint">Each admin has a unique Admin ID and password. Contact super admin if you need access.</p>
+        <p class="login-hint" data-i18n="admin.loginHint">Each admin has a unique Admin ID and password. Contact super admin if you need access.</p>
       </form>
-      <a href="index.html" class="back-link">← Back to Complaint Form</a>
+      <a href="index.html" class="back-link" data-i18n="admin.backToForm">← Back to Complaint Form</a>
     </div>
   </div>
 
@@ -60,20 +60,20 @@
       <nav class="sidebar-nav">
         <a href="#" class="sidebar-link active" data-tab="dashboard">
           <span class="link-icon">📊</span>
-          <span class="link-text">Dashboard</span>
+          <span class="link-text" data-i18n="admin.tabs.dashboard">Dashboard</span>
         </a>
         <a href="#" class="sidebar-link" data-tab="complaints">
           <span class="link-icon">📋</span>
-          <span class="link-text">Complaints</span>
+          <span class="link-text" data-i18n="admin.tabs.complaints">Complaints</span>
           <span class="link-badge" id="pendingBadge">0</span>
         </a>
         <a href="#" class="sidebar-link" data-tab="analytics">
           <span class="link-icon">📈</span>
-          <span class="link-text">Analytics</span>
+          <span class="link-text" data-i18n="admin.tabs.analytics">Analytics</span>
         </a>
         <a href="#" class="sidebar-link" data-tab="admins" id="adminsNavLink" style="display:none;">
           <span class="link-icon">👥</span>
-          <span class="link-text">Manage Admins</span>
+          <span class="link-text" data-i18n="admin.tabs.admins">Manage Admins</span>
         </a>
       </nav>
       <div class="sidebar-footer">
@@ -95,22 +95,26 @@
       <!-- Top Bar -->
       <div class="topbar">
         <button class="menu-toggle" id="menuToggle">☰</button>
-        <div class="topbar-title" id="topbarTitle">Dashboard</div>
-        <div class="topbar-actions">
+        <div class="topbar-title" id="topbarTitle" data-i18n="admin.tabs.dashboard">Dashboard</div>
+          <div class="topbar-actions">
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button class="lang-btn active" type="button" data-lang="en">EN</button>
+            <button class="lang-btn" type="button" data-lang="hi">हि</button>
+          </div>
           <button class="refresh-btn" id="refreshBtn" title="Refresh data">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
             </svg>
           </button>
-          <a href="index.html" class="topbar-link">View Public Form ↗</a>
+          <a href="index.html" class="topbar-link" data-i18n="admin.viewPublicForm">View Public Form ↗</a>
         </div>
       </div>
 
       <!-- ===== DASHBOARD TAB ===== -->
       <div class="tab-content active" id="tab-dashboard">
         <div class="page-header">
-          <h2 class="page-title">Overview</h2>
-          <p class="page-sub">Real-time city issue monitoring</p>
+          <h2 class="page-title" data-i18n="admin.overviewTitle">Overview</h2>
+          <p class="page-sub" data-i18n="admin.overviewSubtitle">Real-time city issue monitoring</p>
         </div>
 
         <!-- KPI Cards -->
@@ -118,7 +122,7 @@
           <div class="kpi-card kpi-total">
             <div class="kpi-icon">📋</div>
             <div class="kpi-info">
-              <p class="kpi-label">Total Complaints</p>
+              <p class="kpi-label" data-i18n="admin.kpi.total">Total Complaints</p>
               <p class="kpi-value" id="kpi-total">—</p>
               <p class="kpi-trend" id="kpi-recent">—</p>
             </div>
@@ -126,7 +130,7 @@
           <div class="kpi-card kpi-pending">
             <div class="kpi-icon">⏳</div>
             <div class="kpi-info">
-              <p class="kpi-label">Pending</p>
+              <p class="kpi-label" data-i18n="admin.kpi.pending">Pending</p>
               <p class="kpi-value" id="kpi-pending">—</p>
               <p class="kpi-trend">Awaiting action</p>
             </div>
@@ -134,7 +138,7 @@
           <div class="kpi-card kpi-progress">
             <div class="kpi-icon">🔧</div>
             <div class="kpi-info">
-              <p class="kpi-label">In Progress</p>
+              <p class="kpi-label" data-i18n="admin.kpi.inProgress">In Progress</p>
               <p class="kpi-value" id="kpi-inprogress">—</p>
               <p class="kpi-trend">Being worked on</p>
             </div>
@@ -142,7 +146,7 @@
           <div class="kpi-card kpi-resolved">
             <div class="kpi-icon">✅</div>
             <div class="kpi-info">
-              <p class="kpi-label">Resolved</p>
+              <p class="kpi-label" data-i18n="admin.kpi.resolved">Resolved</p>
               <p class="kpi-value" id="kpi-resolved">—</p>
               <p class="kpi-trend" id="kpi-rate">—</p>
             </div>
@@ -153,7 +157,7 @@
         <div class="charts-row">
           <div class="chart-card chart-large">
             <div class="chart-header">
-              <h3>Daily Trend <span class="chart-period">(Last 14 days)</span></h3>
+              <h3><span data-i18n="admin.charts.dailyTrend">Daily Trend</span> <span class="chart-period" data-i18n="admin.charts.last14Days">(Last 14 days)</span></h3>
             </div>
             <div class="chart-body">
               <canvas id="trendChart"></canvas>
@@ -161,7 +165,7 @@
           </div>
           <div class="chart-card chart-small">
             <div class="chart-header">
-              <h3>By Category</h3>
+              <h3 data-i18n="admin.charts.byCategory">By Category</h3>
             </div>
             <div class="chart-body">
               <canvas id="categoryChart"></canvas>
@@ -172,19 +176,19 @@
         <!-- Recent Complaints -->
         <div class="section-card">
           <div class="section-card-header">
-            <h3>Recent Complaints</h3>
-            <button class="text-btn" id="viewAllBtn">View All →</button>
+            <h3 data-i18n="admin.recentComplaints">Recent Complaints</h3>
+            <button class="text-btn" id="viewAllBtn"><span data-i18n="admin.viewAll">View All</span> →</button>
           </div>
           <div class="table-wrap">
             <table class="data-table" id="recentTable">
               <thead>
                 <tr>
-                  <th>Complainant</th>
-                  <th>Issue</th>
-                  <th>Location</th>
-                  <th>Status</th>
-                  <th>Date</th>
-                  <th>Action</th>
+                  <th data-i18n="admin.table.complainant">Complainant</th>
+                  <th data-i18n="admin.table.issue">Issue</th>
+                  <th data-i18n="admin.table.location">Location</th>
+                  <th data-i18n="admin.table.status">Status</th>
+                  <th data-i18n="admin.table.date">Date</th>
+                  <th data-i18n="admin.table.action">Action</th>
                 </tr>
               </thead>
               <tbody id="recentTableBody">
@@ -198,14 +202,14 @@
       <!-- ===== COMPLAINTS TAB ===== -->
       <div class="tab-content" id="tab-complaints">
         <div class="page-header">
-          <h2 class="page-title">All Complaints</h2>
-          <p class="page-sub">Manage and update citizen reported issues</p>
+          <h2 class="page-title" data-i18n="admin.allComplaintsTitle">All Complaints</h2>
+          <p class="page-sub" data-i18n="admin.allComplaintsSubtitle">Manage and update citizen reported issues</p>
         </div>
 
         <!-- Filters -->
         <div class="filter-bar">
           <div class="filter-group">
-            <label class="filter-label">Status</label>
+            <label class="filter-label" data-i18n="admin.filters.status">Status</label>
             <select class="filter-select" id="filterStatus">
               <option value="">All Status</option>
               <option value="Pending">Pending</option>
@@ -214,7 +218,7 @@
             </select>
           </div>
           <div class="filter-group">
-            <label class="filter-label">Category</label>
+            <label class="filter-label" data-i18n="admin.filters.category">Category</label>
             <select class="filter-select" id="filterCategory">
               <option value="">All Categories</option>
               <option value="Pothole">Pothole</option>
@@ -225,11 +229,11 @@
             </select>
           </div>
           <div class="filter-group filter-search">
-            <label class="filter-label">Search</label>
+            <label class="filter-label" data-i18n="admin.filters.search">Search</label>
             <input type="text" class="filter-input" id="searchInput" placeholder="Name, location..." />
           </div>
-          <button class="apply-btn" id="applyFilters">Apply Filters</button>
-          <button class="clear-btn" id="clearFilters">Clear</button>
+          <button class="apply-btn" id="applyFilters" data-i18n="admin.filters.apply">Apply Filters</button>
+          <button class="clear-btn" id="clearFilters" data-i18n="admin.filters.clear">Clear</button>
         </div>
 
         <!-- Complaints Table -->
@@ -239,13 +243,13 @@
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Category</th>
-                  <th>Location</th>
-                  <th>Status</th>
-                  <th>Submitted</th>
-                  <th>Actions</th>
+                  <th data-i18n="admin.table.name">Name</th>
+                  <th data-i18n="admin.table.email">Email</th>
+                  <th data-i18n="admin.table.category">Category</th>
+                  <th data-i18n="admin.table.location">Location</th>
+                  <th data-i18n="admin.table.status">Status</th>
+                  <th data-i18n="admin.table.submitted">Submitted</th>
+                  <th data-i18n="admin.table.actions">Actions</th>
                 </tr>
               </thead>
               <tbody id="complaintsTableBody">
@@ -260,8 +264,8 @@
       <!-- ===== ANALYTICS TAB ===== -->
       <div class="tab-content" id="tab-analytics">
         <div class="page-header">
-          <h2 class="page-title">Analytics</h2>
-          <p class="page-sub">Data insights and reporting metrics</p>
+          <h2 class="page-title" data-i18n="admin.analyticsTitle">Analytics</h2>
+          <p class="page-sub" data-i18n="admin.analyticsSubtitle">Data insights and reporting metrics</p>
         </div>
 
         <!-- Analytics KPIs -->
@@ -269,28 +273,28 @@
           <div class="kpi-card kpi-total">
             <div class="kpi-icon">📊</div>
             <div class="kpi-info">
-              <p class="kpi-label">Total Issues</p>
+              <p class="kpi-label" data-i18n="admin.analytics.totalIssues">Total Issues</p>
               <p class="kpi-value" id="an-total">—</p>
             </div>
           </div>
           <div class="kpi-card kpi-resolved">
             <div class="kpi-icon">📈</div>
             <div class="kpi-info">
-              <p class="kpi-label">Resolution Rate</p>
+              <p class="kpi-label" data-i18n="admin.analytics.resolutionRate">Resolution Rate</p>
               <p class="kpi-value" id="an-rate">—</p>
             </div>
           </div>
           <div class="kpi-card kpi-progress">
             <div class="kpi-icon">🏆</div>
             <div class="kpi-info">
-              <p class="kpi-label">Most Frequent Issue</p>
+              <p class="kpi-label" data-i18n="admin.analytics.mostFrequent">Most Frequent Issue</p>
               <p class="kpi-value an-small" id="an-frequent">—</p>
             </div>
           </div>
           <div class="kpi-card kpi-pending">
             <div class="kpi-icon">⏱️</div>
             <div class="kpi-info">
-              <p class="kpi-label">Avg Resolution Time</p>
+              <p class="kpi-label" data-i18n="admin.analytics.avgResolutionTime">Avg Resolution Time</p>
               <p class="kpi-value an-small" id="an-avgtime">—</p>
             </div>
           </div>
@@ -299,11 +303,11 @@
         <!-- Three Charts -->
         <div class="charts-row">
           <div class="chart-card">
-            <div class="chart-header"><h3>Category Distribution</h3></div>
+            <div class="chart-header"><h3 data-i18n="admin.charts.categoryDistribution">Category Distribution</h3></div>
             <div class="chart-body"><canvas id="categoryPieChart"></canvas></div>
           </div>
           <div class="chart-card">
-            <div class="chart-header"><h3>Category Comparison</h3></div>
+            <div class="chart-header"><h3 data-i18n="admin.charts.categoryComparison">Category Comparison</h3></div>
             <div class="chart-body"><canvas id="categoryBarChart"></canvas></div>
           </div>
         </div>
@@ -311,11 +315,11 @@
         <div class="charts-row">
           <div class="chart-card chart-full">
             <div class="chart-header">
-              <h3>30-Day Complaint Trend</h3>
+              <h3 data-i18n="admin.charts.complaintTrend">30-Day Complaint Trend</h3>
               <select class="chart-period-select" id="trendDays">
-                <option value="7">Last 7 days</option>
-                <option value="14">Last 14 days</option>
-                <option value="30" selected>Last 30 days</option>
+                <option value="7" data-i18n="admin.charts.last7Days">Last 7 days</option>
+                <option value="14" data-i18n="admin.charts.last14Days">Last 14 days</option>
+                <option value="30" selected data-i18n="admin.charts.last30Days">Last 30 days</option>
               </select>
             </div>
             <div class="chart-body"><canvas id="trendAreaChart"></canvas></div>

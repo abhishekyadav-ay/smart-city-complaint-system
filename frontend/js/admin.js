@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupRefresh();
   setupFilters();
   setupAdminManagement();
+  setupLanguageSwitcher();
 });
 
 // ── Auth ──────────────────────────────────
@@ -202,14 +203,16 @@ function switchTab(tab) {
   document.querySelectorAll('.tab-content').forEach((el) => el.classList.remove('active'));
   document.querySelectorAll('.sidebar-link').forEach((el) => el.classList.remove('active'));
   document.getElementById(`tab-${tab}`)?.classList.add('active');
-  document.querySelector(`[data-tab="${tab}"]`)?.classList.add('active');
+  const activeLink = document.querySelector(`[data-tab="${tab}"]`);
+  activeLink?.classList.add('active');
   const titles = {
     dashboard: 'Dashboard',
     complaints: 'Complaints',
     analytics: 'Analytics',
     admins: 'Manage Admins',
   };
-  document.getElementById('topbarTitle').textContent = titles[tab] || tab;
+  const translatedTitle = activeLink?.querySelector('.link-text')?.textContent || titles[tab] || tab;
+  document.getElementById('topbarTitle').textContent = translatedTitle;
 
   if (tab === 'admins' && currentAdmin?.role === 'super') {
     loadAdminsTable();

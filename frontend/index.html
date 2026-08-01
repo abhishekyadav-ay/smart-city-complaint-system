@@ -16,11 +16,17 @@
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
         <span class="logo-icon">🏙️</span>
-        <span class="logo-text">SmartCity</span>
+        <span class="logo-text">SmartCity Bharat</span>
       </a>
-      <div class="nav-links">
-        <a href="index.html" class="nav-link active">Report Issue</a>
-        <a href="admin.html" class="nav-link">Admin Portal</a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="hi">हि</button>
+        </div>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link active" data-i18n="nav.reportIssue">Report Issue</a>
+          <a href="admin.html" class="nav-link" data-i18n="nav.adminPortal">Admin Portal</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -31,24 +37,24 @@
     <div class="hero-content">
       <div class="hero-badge">
         <span class="badge-dot"></span>
-        Citizen Reporting System
+        <span data-i18n="hero.badge">Citizen Reporting System</span>
       </div>
-      <h1 class="hero-title">Report a City Issue</h1>
-      <p class="hero-sub">Help us build a better city. Your report is automatically categorized using AI and sent directly to the relevant department.</p>
+      <h1 class="hero-title" data-i18n="hero.title">Report a City Issue</h1>
+      <p class="hero-sub" data-i18n="hero.subtitle">Help us build a better city. Your report is automatically categorized using AI and sent directly to the relevant department.</p>
       <div class="hero-stats">
         <div class="stat-item">
           <span id="stat-total" class="stat-num">—</span>
-          <span class="stat-label">Issues Reported</span>
+          <span class="stat-label" data-i18n="hero.stats.reported">Issues Reported</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span id="stat-resolved" class="stat-num">—</span>
-          <span class="stat-label">Resolved</span>
+          <span class="stat-label" data-i18n="hero.stats.resolved">Resolved</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span id="stat-rate" class="stat-num">—</span>
-          <span class="stat-label">Resolution Rate</span>
+          <span class="stat-label" data-i18n="hero.stats.rate">Resolution Rate</span>
         </div>
       </div>
     </div>
@@ -59,30 +65,30 @@
     <div class="container">
       <div class="form-card">
         <div class="form-header">
-          <h2 class="form-title">Submit Your Complaint</h2>
-          <p class="form-subtitle">All fields marked with * are required. Our AI will automatically detect the issue category.</p>
+          <h2 class="form-title" data-i18n="form.headerTitle">Submit Your Complaint</h2>
+          <p class="form-subtitle" data-i18n="form.headerSubtitle">All fields marked with * are required. Our AI will automatically detect the issue category.</p>
         </div>
 
         <form id="complaintForm" class="complaint-form" enctype="multipart/form-data">
           <!-- Personal Information -->
           <div class="form-section-label">
             <span class="section-num">01</span>
-            Personal Information
+            <span data-i18n="form.sectionPersonal">Personal Information</span>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label" for="name">Full Name <span class="required">*</span></label>
+              <label class="form-label" for="name"><span data-i18n="form.fullName">Full Name</span> <span class="required">*</span></label>
               <div class="input-wrap">
                 <span class="input-icon">👤</span>
-                <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required />
+                <input type="text" id="name" name="name" class="form-input" data-i18n-placeholder="form.namePlaceholder" placeholder="Your name" required />
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+              <label class="form-label" for="email"><span data-i18n="form.email">Email Address</span> <span class="required">*</span></label>
               <div class="input-wrap">
                 <span class="input-icon">✉️</span>
-                <input type="email" id="email" name="email" class="form-input" placeholder="Your Email ID" required />
+                <input type="email" id="email" name="email" class="form-input" data-i18n-placeholder="form.emailPlaceholder" placeholder="Your Email ID" required />
               </div>
             </div>
           </div>
@@ -90,14 +96,14 @@
           <!-- Location -->
           <div class="form-section-label">
             <span class="section-num">02</span>
-            Issue Location
+            <span data-i18n="form.sectionLocation">Issue Location</span>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="address">Address <span class="required">*</span></label>
+            <label class="form-label" for="address"><span data-i18n="form.address">Address</span> <span class="required">*</span></label>
             <div class="input-wrap">
               <span class="input-icon">📍</span>
-              <input type="text" id="address" name="address" class="form-input" placeholder="Type an address or click on the map" required />
+              <input type="text" id="address" name="address" class="form-input" data-i18n-placeholder="form.addressPlaceholder" placeholder="Type an address or click on the map" required />
               <button type="button" class="locate-btn" id="locateBtn" title="Use my location">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
@@ -111,18 +117,18 @@
           <!-- Map Container -->
           <div class="map-container" id="mapContainer">
             <div id="map"></div>
-            <div class="map-hint">📌 Click anywhere on the map to set location</div>
+            <div class="map-hint" data-i18n="form.mapHint">📌 Click anywhere on the map to set location</div>
           </div>
 
           <!-- Issue Details -->
           <div class="form-section-label">
             <span class="section-num">03</span>
-            Issue Details
+            <span data-i18n="form.sectionDetails">Issue Details</span>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="description">Description <span class="required">*</span></label>
-            <textarea id="description" name="description" class="form-textarea" placeholder="Describe the issue in detail — e.g., 'There is a large pothole on Main Street near the bus stop causing damage to vehicles'" required minlength="10" rows="4"></textarea>
+            <label class="form-label" for="description"><span data-i18n="form.description">Description</span> <span class="required">*</span></label>
+            <textarea id="description" name="description" class="form-textarea" data-i18n-placeholder="form.descriptionPlaceholder" placeholder="Describe the issue in detail — e.g., 'There is a large pothole on Main Street near the bus stop causing damage to vehicles'" required minlength="10" rows="4"></textarea>
             <div class="textarea-footer">
               <span id="charCount" class="char-count">0 characters</span>
               <button type="button" class="ai-detect-btn" id="aiDetectBtn">
@@ -134,9 +140,9 @@
           <!-- AI Category Display -->
           <div class="ai-result" id="aiResult" style="display:none;">
             <div class="ai-result-inner">
-              <span class="ai-label">AI Detected Category:</span>
+              <span class="ai-label" data-i18n="form.aiDetected">AI Detected Category:</span>
               <span class="ai-category" id="aiCategory">—</span>
-              <span class="ai-badge">Auto-detected</span>
+              <span class="ai-badge" data-i18n="form.aiBadge">Auto-detected</span>
             </div>
           </div>
 
@@ -145,28 +151,28 @@
 
           <!-- Category Picker (manual override) -->
           <div class="form-group">
-            <label class="form-label">Issue Category</label>
-            <p class="field-hint">Auto-detected by AI, or select manually below</p>
+            <label class="form-label" data-i18n="form.categoryLabel">Issue Category</label>
+            <p class="field-hint" data-i18n="form.categoryHint">Auto-detected by AI, or select manually below</p>
             <div class="category-grid">
               <button type="button" class="cat-btn" data-cat="Pothole">
                 <span class="cat-icon">🕳️</span>
-                <span class="cat-name">Pothole</span>
+                <span class="cat-name" data-i18n="categories.pothole">Pothole</span>
               </button>
               <button type="button" class="cat-btn" data-cat="Garbage">
                 <span class="cat-icon">🗑️</span>
-                <span class="cat-name">Garbage</span>
+                <span class="cat-name" data-i18n="categories.garbage">Garbage</span>
               </button>
               <button type="button" class="cat-btn" data-cat="Streetlight">
                 <span class="cat-icon">💡</span>
-                <span class="cat-name">Streetlight</span>
+                <span class="cat-name" data-i18n="categories.streetlight">Streetlight</span>
               </button>
               <button type="button" class="cat-btn" data-cat="Water Issue">
                 <span class="cat-icon">💧</span>
-                <span class="cat-name">Water Issue</span>
+                <span class="cat-name" data-i18n="categories.water">Water Issue</span>
               </button>
               <button type="button" class="cat-btn" data-cat="Others">
                 <span class="cat-icon">📋</span>
-                <span class="cat-name">Others</span>
+                <span class="cat-name" data-i18n="categories.others">Others</span>
               </button>
             </div>
           </div>
@@ -174,17 +180,17 @@
           <!-- Image Upload -->
           <div class="form-section-label">
             <span class="section-num">04</span>
-            Photo Evidence
+            <span data-i18n="form.sectionPhoto">Photo Evidence</span>
           </div>
 
           <div class="form-group">
-            <label class="form-label">Upload Image <span class="optional">(Optional)</span></label>
+            <label class="form-label"><span data-i18n="form.uploadImage">Upload Image</span> <span class="optional" data-i18n="form.optional">(Optional)</span></label>
             <div class="upload-area" id="uploadArea">
               <input type="file" id="image" name="image" class="file-input" accept="image/*" />
               <div class="upload-content" id="uploadContent">
                 <div class="upload-icon">📸</div>
-                <p class="upload-text">Drag & drop an image here, or <span class="upload-link">browse files</span></p>
-                <p class="upload-hint">JPEG, PNG, GIF, WEBP up to 5MB</p>
+                <p class="upload-text"><span data-i18n="form.uploadText">Drag & drop an image here, or</span> <span class="upload-link" data-i18n="form.browseFiles">browse files</span></p>
+                <p class="upload-hint" data-i18n="form.uploadHint">JPEG, PNG, GIF, WEBP up to 5MB</p>
               </div>
               <div class="upload-preview" id="uploadPreview" style="display:none;">
                 <img id="previewImg" class="preview-img" src="" alt="Preview" />
@@ -196,7 +202,7 @@
           <!-- Submit Button -->
           <div class="form-actions">
             <button type="submit" class="submit-btn" id="submitBtn">
-              <span class="btn-text">Submit Complaint</span>
+              <span class="btn-text" data-i18n="form.submit">Submit Complaint</span>
               <span class="btn-icon">→</span>
             </button>
           </div>
@@ -205,51 +211,51 @@
         <!-- Success Message -->
         <div class="success-msg" id="successMsg" style="display:none;">
           <div class="success-icon">✅</div>
-          <h3>Complaint Submitted!</h3>
-          <p id="successText">Your issue has been received and categorized. We'll update you via email once it's resolved.</p>
+          <h3 data-i18n="form.successTitle">Complaint Submitted!</h3>
+          <p id="successText" data-i18n="form.successMessage">Your issue has been received and categorized. We'll update you via email once it's resolved.</p>
           <div class="tracking-info" id="trackingInfo" style="display:none;">
             <div class="tracking-id">
-              <strong>Tracking ID:</strong> <span id="trackingIdDisplay"></span>
+              <strong data-i18n="form.trackingIdLabel">Tracking ID:</strong> <span id="trackingIdDisplay"></span>
             </div>
-            <p class="tracking-note">Save this ID to track your complaint status.</p>
+            <p class="tracking-note" data-i18n="form.trackingNote">Save this ID to track your complaint status.</p>
           </div>
-          <button class="reset-btn" id="resetBtn">Submit Another Issue</button>
+          <button class="reset-btn" id="resetBtn" data-i18n="form.reset">Submit Another Issue</button>
         </div>
       </div>
 
       <!-- How It Works -->
       <div class="how-it-works">
-        <h3 class="hiw-title">How It Works</h3>
+        <h3 class="hiw-title" data-i18n="howItWorks.title">How It Works</h3>
         <div class="hiw-steps">
           <div class="hiw-step">
             <div class="step-circle">1</div>
             <div class="step-info">
-              <h4>Submit Your Report</h4>
-              <p>Fill in the complaint form with location and description</p>
+              <h4 data-i18n="howItWorks.step1Title">Submit Your Report</h4>
+              <p data-i18n="howItWorks.step1Text">Fill in the complaint form with location and description</p>
             </div>
           </div>
           <div class="hiw-connector"></div>
           <div class="hiw-step">
             <div class="step-circle">2</div>
             <div class="step-info">
-              <h4>AI Categorization</h4>
-              <p>Our AI automatically classifies your issue type</p>
+              <h4 data-i18n="howItWorks.step2Title">AI Categorization</h4>
+              <p data-i18n="howItWorks.step2Text">Our AI automatically classifies your issue type</p>
             </div>
           </div>
           <div class="hiw-connector"></div>
           <div class="hiw-step">
             <div class="step-circle">3</div>
             <div class="step-info">
-              <h4>Team Review</h4>
-              <p>City officials review and assign to maintenance teams</p>
+              <h4 data-i18n="howItWorks.step3Title">Team Review</h4>
+              <p data-i18n="howItWorks.step3Text">City officials review and assign to maintenance teams</p>
             </div>
           </div>
           <div class="hiw-connector"></div>
           <div class="hiw-step">
             <div class="step-circle">4</div>
             <div class="step-info">
-              <h4>Email Update</h4>
-              <p>You get notified by email when your issue is resolved</p>
+              <h4 data-i18n="howItWorks.step4Title">Email Update</h4>
+              <p data-i18n="howItWorks.step4Text">You get notified by email when your issue is resolved</p>
             </div>
           </div>
         </div>
@@ -257,7 +263,7 @@
 
       <!-- Track Your Complaint -->
       <div class="track-complaint">
-        <h3 class="section-title">Track Your Complaint</h3>
+        <h3 class="section-title" data-i18n="tracking.title">Track Your Complaint</h3>
         <div class="track-form">
           <div class="track-tabs">
             <button class="track-tab active" data-tab="id">Track by ID</button>
@@ -270,14 +276,14 @@
                   <label class="form-label" for="trackingId">Tracking ID</label>
                   <input type="text" id="trackingId" class="form-input" placeholder="Enter your tracking ID (e.g., SC1234567890ABC)" required />
                 </div>
-                <button type="submit" class="track-btn">Track Complaint</button>
+                <button type="submit" class="track-btn" data-i18n="tracking.trackButton">Track Complaint</button>
               </form>
             </div>
             <div class="track-panel" id="track-email-panel">
               <form id="trackEmailForm" class="track-input-form">
                 <div class="form-group">
                   <label class="form-label" for="trackEmail">Email Address</label>
-                  <input type="email" id="trackEmail" class="form-input" placeholder="Enter your email address" required />
+                  <input type="email" id="trackEmail" class="form-input" data-i18n-placeholder="tracking.emailPlaceholder" placeholder="Enter your email address" required />
                 </div>
                 <button type="submit" class="track-btn">View All Complaints</button>
               </form>

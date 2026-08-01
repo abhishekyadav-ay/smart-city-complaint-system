@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupForm();
   setupAIDetect();
   setupTracking();
+  setupLanguageSwitcher();
 
   document.getElementById('locateBtn')?.addEventListener('click', getUserLocation);
 });
@@ -527,6 +528,171 @@ function showToast(message, type = 'default') {
   toastTimer = setTimeout(() => {
     toast.classList.remove('show');
   }, 3500);
+}
+
+function setupLanguageSwitcher() {
+  const switchers = document.querySelectorAll('.lang-switch .lang-btn');
+  const translations = {
+    en: {
+      'nav.reportIssue': 'Report Issue',
+      'nav.adminPortal': 'Admin Portal',
+      'hero.badge': 'Citizen Reporting System',
+      'hero.title': 'Report a City Issue',
+      'hero.subtitle': 'Help us build a better city. Your report is automatically categorized using AI and sent directly to the relevant department.',
+      'hero.stats.reported': 'Issues Reported',
+      'hero.stats.resolved': 'Resolved',
+      'hero.stats.rate': 'Resolution Rate',
+      'form.headerTitle': 'Submit Your Complaint',
+      'form.headerSubtitle': 'All fields marked with * are required. Our AI will automatically detect the issue category.',
+      'form.sectionPersonal': 'Personal Information',
+      'form.fullName': 'Full Name',
+      'form.namePlaceholder': 'Your name',
+      'form.email': 'Email Address',
+      'form.emailPlaceholder': 'Your Email ID',
+      'form.sectionLocation': 'Issue Location',
+      'form.address': 'Address',
+      'form.addressPlaceholder': 'Type an address or click on the map',
+      'form.mapHint': '📌 Click anywhere on the map to set location',
+      'form.sectionDetails': 'Issue Details',
+      'form.description': 'Description',
+      'form.descriptionPlaceholder': 'Describe the issue in detail — e.g., "There is a large pothole on Main Street near the bus stop causing damage to vehicles"',
+      'form.aiDetected': 'AI Detected Category:',
+      'form.aiBadge': 'Auto-detected',
+      'form.categoryLabel': 'Issue Category',
+      'form.categoryHint': 'Auto-detected by AI, or select manually below',
+      'form.sectionPhoto': 'Photo Evidence',
+      'form.uploadImage': 'Upload Image',
+      'form.optional': '(Optional)',
+      'form.uploadText': 'Drag & drop an image here, or',
+      'form.browseFiles': 'browse files',
+      'form.uploadHint': 'JPEG, PNG, GIF, WEBP up to 5MB',
+      'form.submit': 'Submit Complaint',
+      'form.successTitle': 'Complaint Submitted!',
+      'form.successMessage': 'Your issue has been received and categorized. We\'ll update you via email once it\'s resolved.',
+      'form.trackingIdLabel': 'Tracking ID:',
+      'form.trackingNote': 'Save this ID to track your complaint status.',
+      'form.reset': 'Submit Another Issue',
+      'categories.pothole': 'Pothole',
+      'categories.garbage': 'Garbage',
+      'categories.streetlight': 'Streetlight',
+      'categories.water': 'Water Issue',
+      'categories.others': 'Others',
+      'howItWorks.title': 'How It Works',
+      'howItWorks.step1Title': 'Submit Your Report',
+      'howItWorks.step1Text': 'Fill in the complaint form with location and description',
+      'howItWorks.step2Title': 'AI Categorization',
+      'howItWorks.step2Text': 'Our AI automatically classifies your issue type',
+      'howItWorks.step3Title': 'Team Review',
+      'howItWorks.step3Text': 'City officials review and assign to maintenance teams',
+      'howItWorks.step4Title': 'Email Update',
+      'howItWorks.step4Text': 'You get notified by email when your issue is resolved',
+      'tracking.title': 'Track Your Complaint',
+      'tracking.byId': 'Track by ID',
+      'tracking.byEmail': 'Track by Email',
+      'tracking.trackingIdPlaceholder': 'Enter your tracking ID',
+      'tracking.trackButton': 'Track Complaint',
+      'tracking.emailPlaceholder': 'Enter your email address',
+      'tracking.searchButton': 'Search Complaints'
+    },
+    hi: {
+      'nav.reportIssue': 'समस्या दर्ज करें',
+      'nav.adminPortal': 'प्रशासन पोर्टल',
+      'hero.badge': 'नागरिक रिपोर्टिंग सिस्टम',
+      'hero.title': 'शहर की समस्या दर्ज करें',
+      'hero.subtitle': 'एक बेहतर शहर बनाने में हमारी मदद करें। आपकी रिपोर्ट को AI द्वारा स्वचालित रूप से वर्गीकृत किया जाता है और सीधे संबंधित विभाग को भेजी जाती है।',
+      'hero.stats.reported': 'दर्ज समस्याएँ',
+      'hero.stats.resolved': 'हल की गई',
+      'hero.stats.rate': 'समाधान दर',
+      'form.headerTitle': 'अपनी शिकायत सबमिट करें',
+      'form.headerSubtitle': 'सभी * चिन्हित फ़ील्ड आवश्यक हैं। हमारा AI स्वचालित रूप से समस्या श्रेणी पहचान लेगा।',
+      'form.sectionPersonal': 'व्यक्तिगत जानकारी',
+      'form.fullName': 'पूरा नाम',
+      'form.namePlaceholder': 'आपका नाम',
+      'form.email': 'ईमेल पता',
+      'form.emailPlaceholder': 'आपका ईमेल आईडी',
+      'form.sectionLocation': 'समस्या का स्थान',
+      'form.address': 'पता',
+      'form.addressPlaceholder': 'पता लिखें या मानचित्र पर क्लिक करें',
+      'form.mapHint': '📌 मानचित्र पर कहीं भी क्लिक करके स्थान चुनें',
+      'form.sectionDetails': 'समस्या विवरण',
+      'form.description': 'विवरण',
+      'form.descriptionPlaceholder': 'समस्या का विस्तृत विवरण लिखें — उदाहरण: "मुख्य सड़क पर बस स्टॉप के पास बड़ा गड्ढा है, जिससे वाहनों को नुकसान हो रहा है"',
+      'form.aiDetected': 'AI द्वारा पहचानी गई श्रेणी:',
+      'form.aiBadge': 'स्वचालित पहचान',
+      'form.categoryLabel': 'समस्या श्रेणी',
+      'form.categoryHint': 'AI द्वारा स्वचालित पहचान या नीचे से मैन्युअल चयन करें',
+      'form.sectionPhoto': 'फोटो साक्ष्य',
+      'form.uploadImage': 'छवि अपलोड करें',
+      'form.optional': '(वैकल्पिक)',
+      'form.uploadText': 'यहाँ छवि खींचें और छोड़ें, या',
+      'form.browseFiles': 'फ़ाइल ब्राउज़ करें',
+      'form.uploadHint': 'JPEG, PNG, GIF, WEBP, अधिकतम 5MB',
+      'form.submit': 'शिकायत सबमिट करें',
+      'form.successTitle': 'शिकायत सबमिट हो गई!',
+      'form.successMessage': 'आपकी समस्या प्राप्त हो चुकी है और उसका वर्गीकरण किया जा चुका है। जब यह हल हो जाएगा तो हम आपको ईमेल से अपडेट देंगे।',
+      'form.trackingIdLabel': 'ट्रैकिंग आईडी:',
+      'form.trackingNote': 'इस आईडी को सुरक्षित रखें ताकि आप अपनी शिकायत की स्थिति देख सकें।',
+      'form.reset': 'एक और समस्या दर्ज करें',
+      'categories.pothole': 'गड्ढा',
+      'categories.garbage': 'कचरा',
+      'categories.streetlight': 'सड़क प्रकाश',
+      'categories.water': 'जल समस्या',
+      'categories.others': 'अन्य',
+      'howItWorks.title': 'यह कैसे काम करता है',
+      'howItWorks.step1Title': 'अपनी रिपोर्ट सबमिट करें',
+      'howItWorks.step1Text': 'स्थान और विवरण के साथ शिकायत फॉर्म भरें',
+      'howItWorks.step2Title': 'AI वर्गीकरण',
+      'howItWorks.step2Text': 'हमारा AI आपकी समस्या का प्रकार अपने आप पहचान लेता है',
+      'howItWorks.step3Title': 'टीम समीक्षा',
+      'howItWorks.step3Text': 'शहर के अधिकारी समीक्षा करके रखरखाव टीमों को सौंपते हैं',
+      'howItWorks.step4Title': 'ईमेल अपडेट',
+      'howItWorks.step4Text': 'जब आपकी समस्या हल हो जाती है तो आपको ईमेल से सूचित किया जाता है',
+      'tracking.title': 'अपनी शिकायत ट्रैक करें',
+      'tracking.byId': 'आईडी से ट्रैक करें',
+      'tracking.byEmail': 'ईमेल से ट्रैक करें',
+      'tracking.trackingIdPlaceholder': 'अपनी ट्रैकिंग आईडी दर्ज करें',
+      'tracking.trackButton': 'शिकायत ट्रैक करें',
+      'tracking.emailPlaceholder': 'अपना ईमेल पता दर्ज करें',
+      'tracking.searchButton': 'शिकायतें खोजें'
+    }
+  };
+
+  const applyTranslations = (lang) => {
+    const dict = translations[lang] || translations.en;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+    document.documentElement.lang = lang;
+    document.body.dataset.lang = lang;
+  };
+
+  switchers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang || 'en';
+      switchers.forEach((b) => b.classList.toggle('active', b === btn));
+      localStorage.setItem('smartcity-lang', lang);
+      applyTranslations(lang);
+    });
+  });
+
+  applyTranslations(localStorage.getItem('smartcity-lang') || 'en');
+  document.querySelectorAll('.lang-switch .lang-btn').forEach((btn) => {
+    if ((localStorage.getItem('smartcity-lang') || 'en') === btn.dataset.lang) {
+      btn.classList.add('active');
+    }
+  });
+
+  const currentLang = localStorage.getItem('smartcity-lang') || 'en';
+  localStorage.setItem('smartcity-lang', currentLang);
 }
 
 // ── Tracking Functionality ───────────────

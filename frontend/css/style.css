@@ -100,10 +100,39 @@ img { max-width: 100%; display: block; }
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
-  height: 64px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background: var(--gray-100);
+  border-radius: 999px;
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--gray-600);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.lang-btn.active {
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  color: var(--white);
 }
 .nav-logo {
   display: flex;
@@ -1402,6 +1431,7 @@ img { max-width: 100%; display: block; }
   .form-row { grid-template-columns: 1fr; }
   .hiw-steps { flex-direction: column; }
   .hiw-connector { width: 2px; height: 24px; margin: 0 17px; }
+  .nav-inner { flex-wrap: wrap; padding: 12px 16px; }
 }
 
 @media (max-width: 768px) {
@@ -1414,6 +1444,13 @@ img { max-width: 100%; display: block; }
   .tab-content { padding: 16px; }
   .filter-bar { flex-direction: column; align-items: stretch; }
   .detail-grid { grid-template-columns: 1fr; }
+  .nav-inner { justify-content: center; }
+  .nav-actions { width: 100%; justify-content: space-between; }
+  .nav-links { width: 100%; justify-content: center; }
+  .hero { padding: 56px 18px 72px; }
+  .form-card { margin-bottom: 28px; }
+  .track-input-form { flex-direction: column; align-items: stretch; }
+  .track-btn { width: 100%; }
 }
 
 @media (max-width: 480px) {
@@ -1423,6 +1460,13 @@ img { max-width: 100%; display: block; }
   .stat-divider { display: none; }
   .category-grid { flex-direction: column; }
   .cat-btn { justify-content: flex-start; }
+  .nav-inner { padding: 12px; }
+  .nav-link { padding: 8px 10px; font-size: 13px; }
+  .lang-switch { width: 100%; justify-content: center; }
+  .form-header, .complaint-form { padding: 20px; }
+  .section-card, .chart-card, .track-complaint { padding: 16px; }
+  .topbar { padding: 12px 14px; }
+  .topbar-actions { gap: 8px; }
 }
 
 /* ============================
