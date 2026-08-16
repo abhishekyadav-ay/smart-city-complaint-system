@@ -22,7 +22,10 @@ const keywordClassify = (description) => {
 };
 
 const categorizeIssue = async (description) => {
-  // If no OpenAI key, use keyword fallback
+  if (!description || typeof description !== 'string' || description.trim().length < 3) {
+    return { category: 'Others', confidence: 0.2, method: 'fallback' };
+  }
+
   if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === 'sk-your-openai-api-key-here') {
     console.log('⚠️  OpenAI key not set, using keyword classifier');
     return { category: keywordClassify(description), confidence: 0.7, method: 'keyword' };
@@ -60,8 +63,13 @@ Only respond with valid JSON, nothing else.`,
     const content = response.choices[0].message.content.trim();
     const parsed = JSON.parse(content);
     const category = VALID_CATEGORIES.includes(parsed.category) ? parsed.category : 'Others';
+    const confidence = Number(parsed.confidence);
 
-    return { category, confidence: parsed.confidence || 0.9, method: 'ai' };
+    return {
+      category,
+      confidence: Number.isFinite(confidence) ? Math.max(0, Math.min(1, confidence)) : 0.9,
+      method: 'ai',
+    };
   } catch (err) {
     console.error('AI categorization error, using keyword fallback:', err.message);
     return { category: keywordClassify(description), confidence: 0.6, method: 'keyword-fallback' };

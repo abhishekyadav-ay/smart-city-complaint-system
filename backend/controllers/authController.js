@@ -31,10 +31,14 @@ const findAdminForLogin = async (loginId) => {
 exports.login = async (req, res) => {
   try {
     const { username, password, adminId, loginId } = req.body;
-    const identifier = loginId || adminId || username;
+    const identifier = String(loginId || adminId || username || '').trim();
 
     if (!identifier || !password) {
       return res.status(400).json({ message: 'Admin ID (or username) and password are required' });
+    }
+
+    if (String(password).length < 6) {
+      return res.status(401).json({ message: 'Invalid Admin ID or password' });
     }
 
     const admin = await findAdminForLogin(identifier);
@@ -90,7 +94,7 @@ exports.createAdmin = async (req, res) => {
       username: username.toLowerCase().trim(),
       password,
       name: name || username,
-      email: email || '',
+      email: (email || '').trim().toLowerCase(),
       role: 'super',
     });
 

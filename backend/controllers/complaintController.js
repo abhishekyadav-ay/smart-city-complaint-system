@@ -2,6 +2,10 @@ const Complaint = require('../models/Complaint');
 const generateTrackingId = require('../utils/generateTrackingID');
 const { categorizeIssue } = require('../utils/aiCategorize');
 const {
+  validateComplaintInput,
+  validateStatusUpdate,
+} = require('../utils/sanitizeInput');
+const {
   sendComplaintReceivedEmail,
   sendAdminNewComplaintEmail,
   sendResolutionEmail,
@@ -49,8 +53,16 @@ exports.createComplaint = async (req, res, next) => {
     const lat = req.body.lat !== undefined && req.body.lat !== '' ? Number(req.body.lat) : undefined;
     const lng = req.body.lng !== undefined && req.body.lng !== '' ? Number(req.body.lng) : undefined;
 
+    const sanitized = validateComplaintInput({
+      name: req.body.name,
+      email: req.body.email,
+      address: req.body.address,
+      description: req.body.description,
+      issueType: req.body.issueType,
+    });
+
     let aiDetectedIssues = parseAiCategories(req.body.aiCategories);
-    let issueType = req.body.issueType;
+    let issueType = sanitized.issueType;
     let aiConfidence;
 
     if (!issueType && req.body.description) {
@@ -65,12 +77,12 @@ exports.createComplaint = async (req, res, next) => {
 
     const complaintPayload = {
       trackingId,
-      name: req.body.name,
-      email: req.body.email,
+      name: sanitized.name,
+      email: sanitized.email,
       issueType: issueType || 'Others',
-      description: req.body.description,
+      description: sanitized.description,
       location: {
-        address: req.body.address || '',
+        address: sanitized.address,
         lat: Number.isFinite(lat) ? lat : undefined,
         lng: Number.isFinite(lng) ? lng : undefined,
       },
@@ -196,11 +208,12 @@ exports.getComplaintById = async (req, res, next) => {
 
 exports.updateStatus = async (req, res, next) => {
   try {
-    const updatePayload = { status: req.body.status };
-    if (typeof req.body.adminNotes === 'string') {
-      updatePayload.adminNotes = req.body.adminNotes;
+    const { status, adminNotes } = validateStatusUpdate(req.body.status, req.body.adminNotes);
+    const updatePayload = { status };
+    if (typeof adminNotes === 'string') {
+      updatePayload.adminNotes = adminNotes;
     }
-    if (req.body.status === 'Resolved') {
+    if (status === 'Resolved') {
       updatePayload.resolvedAt = new Date();
     }
 
