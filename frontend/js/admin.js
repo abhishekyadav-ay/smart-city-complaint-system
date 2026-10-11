@@ -74,8 +74,8 @@ function showAdmin(admin) {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('adminLayout').style.display = 'flex';
   document.getElementById('adminName').textContent = currentAdmin.name || currentAdmin.username || 'Admin';
-  document.getElementById('adminRole').textContent =
-    currentAdmin.role === 'super' ? 'Super Administrator' : 'City Administrator';
+  document.getElementById('adminRole').dataset.role = currentAdmin.role === 'super' ? 'super' : 'city';
+  document.getElementById('adminRole').textContent = getAdminRoleLabel();
   document.getElementById('adminIdDisplay').textContent = currentAdmin.adminId
     ? `ID: ${currentAdmin.adminId}`
     : '';
@@ -126,9 +126,10 @@ function setupLoginForm() {
     const password = document.getElementById('loginPass').value;
     const errEl = document.getElementById('loginError');
     const btn = document.getElementById('loginBtn');
+    const isHindi = localStorage.getItem('smartcity-lang') === 'hi';
 
     errEl.style.display = 'none';
-    btn.querySelector('.btn-text').textContent = 'Signing in...';
+    btn.querySelector('.btn-text').textContent = isHindi ? 'साइन इन हो रहा है...' : 'Signing in...';
     btn.disabled = true;
 
     try {
@@ -148,7 +149,7 @@ function setupLoginForm() {
       errEl.textContent = err.message;
       errEl.style.display = 'block';
     } finally {
-      btn.querySelector('.btn-text').textContent = 'Sign In';
+      btn.querySelector('.btn-text').textContent = isHindi ? 'साइन इन करें' : 'Sign In';
       btn.disabled = false;
     }
   });
@@ -160,6 +161,196 @@ function setupLoginForm() {
     showLogin();
     showToast('Logged out successfully');
   });
+}
+
+function setupLanguageSwitcher() {
+  const switchers = document.querySelectorAll('.lang-switch .lang-btn');
+  const translations = {
+    en: {
+      'admin.loginTitle': 'SmartCity Admin',
+      'admin.loginSubtitle': 'City Issue Management Portal',
+      'admin.loginUserLabel': 'Admin ID or Username',
+      'admin.loginUserPlaceholder': 'e.g. ADM-ABC123 or your username',
+      'admin.loginPassLabel': 'Password',
+      'admin.loginPassPlaceholder': 'Enter password',
+      'admin.signIn': 'Sign In',
+      'admin.loginHint': 'Each admin has a unique Admin ID and password. Contact super admin if you need access.',
+      'admin.backToForm': '← Back to Complaint Form',
+      'admin.tabs.dashboard': 'Dashboard',
+      'admin.tabs.complaints': 'Complaints',
+      'admin.tabs.analytics': 'Analytics',
+      'admin.tabs.admins': 'Manage Admins',
+      'admin.viewPublicForm': 'View Public Form ↗',
+      'admin.overviewTitle': 'Overview',
+      'admin.overviewSubtitle': 'Real-time city issue monitoring',
+      'admin.kpi.total': 'Total Complaints',
+      'admin.kpi.pending': 'Pending',
+      'admin.kpi.inProgress': 'In Progress',
+      'admin.kpi.resolved': 'Resolved',
+      'admin.charts.dailyTrend': 'Daily Trend',
+      'admin.charts.last14Days': '(Last 14 days)',
+      'admin.charts.byCategory': 'By Category',
+      'admin.recentComplaints': 'Recent Complaints',
+      'admin.viewAll': 'View All',
+      'admin.table.complainant': 'Complainant',
+      'admin.table.issue': 'Issue',
+      'admin.table.location': 'Location',
+      'admin.table.status': 'Status',
+      'admin.table.date': 'Date',
+      'admin.table.action': 'Action',
+      'admin.allComplaintsTitle': 'All Complaints',
+      'admin.allComplaintsSubtitle': 'Manage and update citizen reported issues',
+      'admin.filters.status': 'Status',
+      'admin.filters.category': 'Category',
+      'admin.filters.search': 'Search',
+      'admin.filters.apply': 'Apply Filters',
+      'admin.filters.clear': 'Clear',
+      'admin.table.name': 'Name',
+      'admin.table.email': 'Email',
+      'admin.table.category': 'Category',
+      'admin.table.submitted': 'Submitted',
+      'admin.table.actions': 'Actions',
+      'admin.analyticsTitle': 'Analytics',
+      'admin.analyticsSubtitle': 'Data insights and reporting metrics',
+      'admin.analytics.totalIssues': 'Total Issues',
+      'admin.analytics.resolutionRate': 'Resolution Rate',
+      'admin.analytics.mostFrequent': 'Most Frequent Issue',
+      'admin.analytics.avgResolutionTime': 'Avg Resolution Time',
+      'admin.charts.categoryDistribution': 'Category Distribution',
+      'admin.charts.categoryComparison': 'Category Comparison',
+      'admin.charts.complaintTrend': '30-Day Complaint Trend',
+      'admin.charts.last7Days': 'Last 7 days',
+      'admin.charts.last30Days': 'Last 30 days',
+      'admin.kpi.awaiting': 'Awaiting action',
+      'admin.kpi.working': 'Being worked on',
+      'admin.filters.allStatus': 'All Status',
+      'admin.filters.allCategories': 'All Categories',
+      'admin.status.pending': 'Pending',
+      'admin.status.inProgress': 'In Progress',
+      'admin.status.resolved': 'Resolved',
+      'admin.category.pothole': 'Pothole',
+      'admin.category.garbage': 'Garbage',
+      'admin.category.streetlight': 'Streetlight',
+      'admin.category.water': 'Water Issue',
+      'admin.category.others': 'Others',
+      'admin.statusBreakdown': 'Status Breakdown',
+      'admin.table.adminId': 'Admin ID',
+      'admin.table.username': 'Username',
+      'admin.table.role': 'Role',
+    },
+    hi: {
+      'admin.loginTitle': 'स्मार्टसिटी प्रशासन',
+      'admin.loginSubtitle': 'शहर समस्या प्रबंधन पोर्टल',
+      'admin.loginUserLabel': 'एडमिन आईडी या उपयोगकर्ता नाम',
+      'admin.loginUserPlaceholder': 'जैसे ADM-ABC123 या आपका उपयोगकर्ता नाम',
+      'admin.loginPassLabel': 'पासवर्ड',
+      'admin.loginPassPlaceholder': 'पासवर्ड दर्ज करें',
+      'admin.signIn': 'साइन इन करें',
+      'admin.loginHint': 'हर एडमिन की एक विशिष्ट आईडी और पासवर्ड है। एक्सेस के लिए सुपर एडमिन से संपर्क करें।',
+      'admin.backToForm': '← शिकायत फ़ॉर्म पर वापस जाएँ',
+      'admin.tabs.dashboard': 'डैशबोर्ड',
+      'admin.tabs.complaints': 'शिकायतें',
+      'admin.tabs.analytics': 'विश्लेषण',
+      'admin.tabs.admins': 'एडमिन प्रबंधन',
+      'admin.viewPublicForm': 'नागरिक फ़ॉर्म देखें ↗',
+      'admin.overviewTitle': 'अवलोकन',
+      'admin.overviewSubtitle': 'शहर की समस्याओं की रियल-टाइम निगरानी',
+      'admin.kpi.total': 'कुल शिकायतें',
+      'admin.kpi.pending': 'लंबित',
+      'admin.kpi.inProgress': 'प्रगति में',
+      'admin.kpi.resolved': 'हल की गईं',
+      'admin.charts.dailyTrend': 'दैनिक रुझान',
+      'admin.charts.last14Days': '(पिछले 14 दिन)',
+      'admin.charts.byCategory': 'श्रेणी के अनुसार',
+      'admin.recentComplaints': 'हाल की शिकायतें',
+      'admin.viewAll': 'सभी देखें',
+      'admin.table.complainant': 'शिकायतकर्ता',
+      'admin.table.issue': 'समस्या',
+      'admin.table.location': 'स्थान',
+      'admin.table.status': 'स्थिति',
+      'admin.table.date': 'तारीख',
+      'admin.table.action': 'कार्रवाई',
+      'admin.allComplaintsTitle': 'सभी शिकायतें',
+      'admin.allComplaintsSubtitle': 'नागरिकों की दर्ज समस्याओं का प्रबंधन और अपडेट करें',
+      'admin.filters.status': 'स्थिति',
+      'admin.filters.category': 'श्रेणी',
+      'admin.filters.search': 'खोजें',
+      'admin.filters.apply': 'फ़िल्टर लागू करें',
+      'admin.filters.clear': 'साफ़ करें',
+      'admin.table.name': 'नाम',
+      'admin.table.email': 'ईमेल',
+      'admin.table.category': 'श्रेणी',
+      'admin.table.submitted': 'दर्ज की गई',
+      'admin.table.actions': 'कार्रवाइयाँ',
+      'admin.analyticsTitle': 'विश्लेषण',
+      'admin.analyticsSubtitle': 'डेटा जानकारी और रिपोर्टिंग मेट्रिक्स',
+      'admin.analytics.totalIssues': 'कुल समस्याएँ',
+      'admin.analytics.resolutionRate': 'समाधान दर',
+      'admin.analytics.mostFrequent': 'सबसे आम समस्या',
+      'admin.analytics.avgResolutionTime': 'औसत समाधान समय',
+      'admin.charts.categoryDistribution': 'श्रेणी वितरण',
+      'admin.charts.categoryComparison': 'श्रेणी तुलना',
+      'admin.charts.complaintTrend': '30-दिन की शिकायत प्रवृत्ति',
+      'admin.charts.last7Days': 'पिछले 7 दिन',
+      'admin.charts.last30Days': 'पिछले 30 दिन',
+      'admin.kpi.awaiting': 'कार्रवाई की प्रतीक्षा में',
+      'admin.kpi.working': 'काम जारी है',
+      'admin.filters.allStatus': 'सभी स्थितियाँ',
+      'admin.filters.allCategories': 'सभी श्रेणियाँ',
+      'admin.status.pending': 'लंबित',
+      'admin.status.inProgress': 'प्रगति में',
+      'admin.status.resolved': 'हल की गई',
+      'admin.category.pothole': 'गड्ढा',
+      'admin.category.garbage': 'कचरा',
+      'admin.category.streetlight': 'सड़क की लाइट',
+      'admin.category.water': 'पानी की समस्या',
+      'admin.category.others': 'अन्य',
+      'admin.statusBreakdown': 'स्थिति का विवरण',
+      'admin.table.adminId': 'एडमिन आईडी',
+      'admin.table.username': 'उपयोगकर्ता नाम',
+      'admin.table.role': 'भूमिका',
+    },
+  };
+  const placeholders = {
+    en: { 'admin.searchPlaceholder': 'Name, location...' },
+    hi: { 'admin.searchPlaceholder': 'नाम, स्थान...' },
+  };
+
+  const applyLanguage = (language) => {
+    const lang = language === 'hi' ? 'hi' : 'en';
+    const dictionary = translations[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const text = dictionary[element.dataset.i18n];
+      if (text) element.textContent = text;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+      const key = element.dataset.i18nPlaceholder;
+      const text = dictionary[key] || placeholders[lang][key];
+      if (text) element.setAttribute('placeholder', text);
+    });
+    document.querySelectorAll('.status-badge[data-status]').forEach((element) => {
+      element.textContent = translateStatus(element.dataset.status);
+    });
+    const role = document.getElementById('adminRole');
+    if (role) role.textContent = getAdminRoleLabel(lang);
+    switchers.forEach((button) => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+    const activeTab = document.querySelector('.sidebar-link.active .link-text');
+    const title = document.getElementById('topbarTitle');
+    if (activeTab && title) title.textContent = activeTab.textContent;
+    localStorage.setItem('smartcity-lang', lang);
+  };
+
+  switchers.forEach((button) => {
+    button.addEventListener('click', () => applyLanguage(button.dataset.lang));
+  });
+
+  applyLanguage(localStorage.getItem('smartcity-lang') || 'en');
 }
 
 // ── API Helper ─────────────────────────────
@@ -830,7 +1021,24 @@ function statusBadge(status) {
     'In Progress': 'badge-inprogress',
     Resolved: 'badge-resolved',
   }[status] || 'badge-pending';
-  return `<span class="status-badge ${cls}">${status}</span>`;
+  return `<span class="status-badge ${cls}" data-status="${esc(status)}">${translateStatus(status)}</span>`;
+}
+
+function translateStatus(status, lang = localStorage.getItem('smartcity-lang') || 'en') {
+  if (lang !== 'hi') return status;
+  return {
+    Pending: 'लंबित',
+    'In Progress': 'प्रगति में',
+    Resolved: 'हल की गई',
+  }[status] || status;
+}
+
+function getAdminRoleLabel(lang = localStorage.getItem('smartcity-lang') || 'en') {
+  const role = document.getElementById('adminRole')?.dataset.role;
+  if (lang === 'hi') {
+    return role === 'super' ? 'सुपर एडमिन' : 'शहर प्रशासक';
+  }
+  return role === 'super' ? 'Super Administrator' : 'City Administrator';
 }
 
 function formatDate(d) {

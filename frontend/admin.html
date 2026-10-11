@@ -16,6 +16,10 @@
   <div class="login-screen" id="loginScreen">
     <div class="login-bg"></div>
     <div class="login-card">
+      <div class="lang-switch login-lang-switch" role="group" aria-label="Language selector">
+        <button class="lang-btn active" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="hi">हि</button>
+      </div>
       <div class="login-logo">
         <span style="font-size:2.5rem;">🏙️</span>
         <h1 class="login-title" data-i18n="admin.loginTitle">SmartCity Admin</h1>
@@ -81,7 +85,7 @@
           <span class="admin-avatar">👤</span>
           <div>
             <p class="admin-name" id="adminName">Admin</p>
-            <p class="admin-role" id="adminRole">City Administrator</p>
+            <p class="admin-role" id="adminRole" data-role="city">City Administrator</p>
             <p class="admin-id" id="adminIdDisplay" style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:2px;"></p>
           </div>
         </div>
@@ -132,7 +136,7 @@
             <div class="kpi-info">
               <p class="kpi-label" data-i18n="admin.kpi.pending">Pending</p>
               <p class="kpi-value" id="kpi-pending">—</p>
-              <p class="kpi-trend">Awaiting action</p>
+              <p class="kpi-trend" data-i18n="admin.kpi.awaiting">Awaiting action</p>
             </div>
           </div>
           <div class="kpi-card kpi-progress">
@@ -140,7 +144,7 @@
             <div class="kpi-info">
               <p class="kpi-label" data-i18n="admin.kpi.inProgress">In Progress</p>
               <p class="kpi-value" id="kpi-inprogress">—</p>
-              <p class="kpi-trend">Being worked on</p>
+              <p class="kpi-trend" data-i18n="admin.kpi.working">Being worked on</p>
             </div>
           </div>
           <div class="kpi-card kpi-resolved">
@@ -211,26 +215,26 @@
           <div class="filter-group">
             <label class="filter-label" data-i18n="admin.filters.status">Status</label>
             <select class="filter-select" id="filterStatus">
-              <option value="">All Status</option>
-              <option value="Pending">Pending</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Resolved">Resolved</option>
+              <option value="" data-i18n="admin.filters.allStatus">All Status</option>
+              <option value="Pending" data-i18n="admin.status.pending">Pending</option>
+              <option value="In Progress" data-i18n="admin.status.inProgress">In Progress</option>
+              <option value="Resolved" data-i18n="admin.status.resolved">Resolved</option>
             </select>
           </div>
           <div class="filter-group">
             <label class="filter-label" data-i18n="admin.filters.category">Category</label>
             <select class="filter-select" id="filterCategory">
-              <option value="">All Categories</option>
-              <option value="Pothole">Pothole</option>
-              <option value="Garbage">Garbage</option>
-              <option value="Streetlight">Streetlight</option>
-              <option value="Water Issue">Water Issue</option>
-              <option value="Others">Others</option>
+              <option value="" data-i18n="admin.filters.allCategories">All Categories</option>
+              <option value="Pothole" data-i18n="admin.category.pothole">Pothole</option>
+              <option value="Garbage" data-i18n="admin.category.garbage">Garbage</option>
+              <option value="Streetlight" data-i18n="admin.category.streetlight">Streetlight</option>
+              <option value="Water Issue" data-i18n="admin.category.water">Water Issue</option>
+              <option value="Others" data-i18n="admin.category.others">Others</option>
             </select>
           </div>
           <div class="filter-group filter-search">
             <label class="filter-label" data-i18n="admin.filters.search">Search</label>
-            <input type="text" class="filter-input" id="searchInput" placeholder="Name, location..." />
+            <input type="text" class="filter-input" id="searchInput" data-i18n-placeholder="admin.searchPlaceholder" placeholder="Name, location..." />
           </div>
           <button class="apply-btn" id="applyFilters" data-i18n="admin.filters.apply">Apply Filters</button>
           <button class="clear-btn" id="clearFilters" data-i18n="admin.filters.clear">Clear</button>
@@ -328,7 +332,7 @@
 
         <!-- Status Breakdown -->
         <div class="section-card">
-          <div class="section-card-header"><h3>Status Breakdown</h3></div>
+          <div class="section-card-header"><h3 data-i18n="admin.statusBreakdown">Status Breakdown</h3></div>
           <div class="status-bars" id="statusBars"></div>
         </div>
       </div>
@@ -374,13 +378,13 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Admin ID</th>
-                  <th>Name</th>
-                  <th>Username</th>
-                  <th>Email</th>
-                  <th>Role</th>
-                  <th>Status</th>
-                  <th>Actions</th>
+                  <th data-i18n="admin.table.adminId">Admin ID</th>
+                  <th data-i18n="admin.table.name">Name</th>
+                  <th data-i18n="admin.table.username">Username</th>
+                  <th data-i18n="admin.table.email">Email</th>
+                  <th data-i18n="admin.table.role">Role</th>
+                  <th data-i18n="admin.table.status">Status</th>
+                  <th data-i18n="admin.table.actions">Actions</th>
                 </tr>
               </thead>
               <tbody id="adminsTableBody">
@@ -408,9 +412,9 @@
           <label class="form-label">Update Status</label>
           <div class="status-row">
             <select class="filter-select" id="modalStatus">
-              <option value="Pending">Pending</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Resolved">Resolved</option>
+              <option value="Pending" data-i18n="admin.status.pending">Pending</option>
+              <option value="In Progress" data-i18n="admin.status.inProgress">In Progress</option>
+              <option value="Resolved" data-i18n="admin.status.resolved">Resolved</option>
             </select>
             <textarea class="form-textarea small-textarea" id="modalNotes" placeholder="Admin notes (optional)..." rows="2"></textarea>
             <button class="submit-btn modal-save-btn" id="modalSave">Update</button>

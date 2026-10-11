@@ -2164,6 +2164,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius: 24px;
   box-shadow: 0 30px 90px rgba(4,20,37,.3);
 }
+.login-lang-switch { width: fit-content; margin: 0 0 18px auto; }
 .login-title { font-size: 1.65rem; font-weight: 700; letter-spacing: -.04em; }
 .login-logo > span:first-child {
   display: inline-grid;
@@ -2282,4 +2283,99 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* Responsive refinements */
+html, body { max-width: 100%; }
+body { overflow-x: hidden; }
+.hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hero-stats { align-items: stretch; }
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.stat-item + .stat-item { border-left: 1px solid rgba(255,255,255,.15); }
+
+@media (max-width: 900px) {
+  .hero { min-height: 0; }
+  .hero-content { max-width: 100%; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts-row { grid-template-columns: minmax(0, 1fr); }
+  .chart-full { grid-column: auto; }
+  .admin-layout { height: 100dvh; }
+}
+
+@media (max-width: 768px) {
+  .nav-inner { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .nav-actions { flex: 1 1 100%; justify-content: space-between; }
+  .nav-links { flex-wrap: wrap; }
+  .hero { padding: 52px 22px 68px; }
+  .hero-stats { margin-inline: auto; }
+  .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sidebar {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(290px, 85vw);
+    height: 100dvh;
+    z-index: 200;
+    transform: translateX(-105%);
+    transition: transform .22s ease;
+  }
+  .sidebar.open { display: flex; transform: translateX(0); }
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .admin-main { width: 100%; min-width: 0; }
+  .tab-content { padding: 24px 20px; }
+  .topbar { padding-inline: 16px; }
+  .table-wrap { max-width: 100%; }
+  .data-table { min-width: 680px; }
+  .filter-bar { align-items: stretch; }
+  .filter-group, .filter-search { flex: 1 1 220px; min-width: 0; }
+  .filter-select, .filter-input { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .nav-inner { gap: 8px; }
+  .nav-actions { gap: 8px; }
+  .nav-links { flex: 1 1 100%; justify-content: space-between; }
+  .nav-link { padding: 8px 10px; }
+  .hero { padding: 42px 18px 56px; }
+  .hero-title { font-size: clamp(2rem, 10vw, 2.7rem); }
+  .hero-sub { font-size: .95rem; }
+  .hero-stats { width: 100%; padding: 10px 6px; }
+  .stat-item { padding: 10px 5px; }
+  .stat-num { font-size: 1.35rem; }
+  .stat-label { font-size: 9px; }
+  .form-section { padding: 20px 12px 44px; }
+  .form-header, .complaint-form { padding-inline: 18px; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .topbar-title { font-size: 14px; }
+  .topbar-actions { gap: 5px; }
+  .topbar .lang-btn { padding: 7px 9px; }
+  .tab-content { padding: 20px 12px; }
+  .page-header { margin-bottom: 18px; }
+  .page-title { font-size: 1.5rem; }
+  .kpi-grid { gap: 10px; }
+  .kpi-card { min-width: 0; padding: 13px; }
+  .kpi-info { min-width: 0; }
+  .kpi-value { font-size: 1.5rem; }
+  .chart-card { min-width: 0; padding: 16px; }
+  .chart-body { height: 210px; }
+  .section-card-header { gap: 10px; padding: 16px; }
+  .login-screen { padding: 16px; }
+  .login-card { padding: 30px 22px; }
+  .modal-overlay { align-items: flex-end; padding: 8px; }
+  .modal { max-height: 92dvh; border-radius: 18px 18px 12px 12px; }
+  .modal-header, .modal-body, .modal-footer { padding-inline: 16px; }
+  .filter-group, .filter-search { flex-basis: 100%; }
+}
+
+@media (max-width: 360px) {
+  .nav-logo { font-size: .98rem; }
+  .nav-link { font-size: 11px; padding-inline: 7px; }
+  .hero-badge { font-size: 9px; padding-inline: 10px; }
+  .stat-label { font-size: 8px; }
+  .kpi-grid { grid-template-columns: 1fr; }
 }
