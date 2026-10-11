@@ -330,7 +330,7 @@ function setupLanguageSwitcher() {
       if (text) element.setAttribute('placeholder', text);
     });
     document.querySelectorAll('.status-badge[data-status]').forEach((element) => {
-      element.textContent = translateStatus(element.dataset.status);
+      element.textContent = translateStatus(element.dataset.status, lang);
     });
     const role = document.getElementById('adminRole');
     if (role) role.textContent = getAdminRoleLabel(lang);
