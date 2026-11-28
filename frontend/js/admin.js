@@ -596,13 +596,13 @@ function renderTrendChart(trend = []) {
       datasets: [{
         label: 'Complaints',
         data: values,
-        borderColor: '#2563eb',
-        backgroundColor: 'rgba(37,99,235,0.08)',
+        borderColor: '#138808',
+        backgroundColor: 'rgba(19,136,8,0.08)',
         borderWidth: 2.5,
         fill: true,
         tension: 0.4,
         pointRadius: 3,
-        pointBackgroundColor: '#2563eb',
+        pointBackgroundColor: '#138808',
       }],
     },
     options: chartOptions(),
@@ -616,7 +616,7 @@ function renderCategoryPieChart(canvasId, byCategory = []) {
   destroyChart(canvasId);
   const labels = byCategory.map((c) => c._id);
   const values = byCategory.map((c) => c.count);
-  const colors = ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#64748b'];
+  const colors = ['#138808', '#10b981', '#ff9933', '#65a30d', '#64748b'];
   charts[canvasId] = new Chart(ctx, {
     type: 'doughnut',
     data: {
@@ -641,7 +641,7 @@ function renderCategoryBarChart(byCategory = []) {
   destroyChart('categoryBarChart');
   const labels = byCategory.map((c) => c._id);
   const values = byCategory.map((c) => c.count);
-  const colors = ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#64748b'];
+  const colors = ['#138808', '#10b981', '#ff9933', '#65a30d', '#64748b'];
   charts['categoryBarChart'] = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -675,14 +675,14 @@ function renderAreaChart(trend = []) {
       datasets: [{
         label: 'Complaints',
         data: values,
-        borderColor: '#2563eb',
-        backgroundColor: 'rgba(37,99,235,0.1)',
+        borderColor: '#138808',
+        backgroundColor: 'rgba(19,136,8,0.1)',
         borderWidth: 2.5,
         fill: true,
         tension: 0.4,
         pointRadius: 2,
         pointHoverRadius: 5,
-        pointBackgroundColor: '#2563eb',
+        pointBackgroundColor: '#138808',
       }],
     },
     options: chartOptions({ showLegend: false }),
