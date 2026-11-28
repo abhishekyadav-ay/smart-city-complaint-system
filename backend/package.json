@@ -1,7 +1,7 @@
 {
-  "name": "smart-city-backend",
+  "name": "civicore-backend",
   "version": "1.0.0",
-  "description": "Smart City Issue Reporting Backend",
+  "description": "CiviCore Issue Reporting Backend",
   "main": "server.js",
   "engines": {
     "node": ">=18"

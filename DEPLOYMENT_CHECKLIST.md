@@ -1,4 +1,4 @@
-# Deployment Checklist — Smart City Complaint Management System
+# Deployment Checklist — CiviCore Complaint Management System
 
 ## 1. Files changed for production
 - `backend/server.js`

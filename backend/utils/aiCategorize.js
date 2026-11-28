@@ -39,7 +39,7 @@ const categorizeIssue = async (description) => {
       messages: [
         {
           role: 'system',
-          content: `You are a smart city issue classifier. Analyze the complaint description and classify it into exactly one of these categories: Pothole, Garbage, Streetlight, Water Issue, Others.
+          content: `You are a CiviCore issue classifier. Analyze the complaint description and classify it into exactly one of these categories: Pothole, Garbage, Streetlight, Water Issue, Others.
 
 Rules:
 - Pothole: road damage, potholes, cracks in road, uneven pavement

@@ -1,4 +1,4 @@
-# SmartCity Bharat
+# CiviCore
 
 A modern civic-tech platform for citizens to report city issues, track them, and enable admins to review, update, and analyze complaints in a clean, responsive experience.
 
@@ -20,7 +20,7 @@ A modern civic-tech platform for citizens to report city issues, track them, and
 
 ## 📁 Project structure
 ```text
-smart-city/
+civicore/
 ├── backend/         # Express API, MongoDB models, auth, routes
 ├── frontend/        # Public and admin pages
 ├── render.yaml       # Render deployment config
@@ -64,7 +64,7 @@ Open http://localhost:3000 for the public complaint form and http://localhost:30
 - Admin portal with analytics and complaint management
 - Multi-language UI in English and Hindi
 - Responsive layout for mobile, tablet, and desktop
-- Civil-service style experience suitable for Indian smart city deployments
+- Civil-service style experience suitable for Indian CiviCore deployments
 
 ## 🔧 Environment notes
 - If OpenAI credentials are not configured, the app falls back to a keyword-based classifier.

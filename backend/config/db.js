@@ -8,7 +8,7 @@ const normalizeMongoUri = (uri) => {
   const trimmed = uri.trim();
   if (!trimmed) return '';
 
-  const databaseName = process.env.MONGO_DB_NAME || 'smart-city-issue-reporting';
+  const databaseName = process.env.MONGO_DB_NAME || 'civicore-issue-reporting';
 
   try {
     const parsed = new URL(trimmed);

@@ -86,7 +86,7 @@ const sendMail = async ({ to, subject, html }) => {
   try {
     const transporter = createTransporter();
     const info = await transporter.sendMail({
-      from: `"Smart City Portal" <${process.env.EMAIL_USER}>`,
+      from: `"CiviCore Portal" <${process.env.EMAIL_USER}>`,
       to,
       subject,
       html,
@@ -102,11 +102,11 @@ const sendMail = async ({ to, subject, html }) => {
 const sendComplaintReceivedEmail = async (to, name, issueType, trackingId) => {
   return sendMail({
     to,
-    subject: '📌 Complaint Received — Smart City Portal',
+    subject: '📌 Complaint Received — CiviCore Portal',
     html: `
       <div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">
         <div style="background:linear-gradient(135deg,#1e3a5f,#2563eb);padding:22px 24px;color:#fff">
-          <h2 style="margin:0;font-size:20px;">Smart City Portal</h2>
+          <h2 style="margin:0;font-size:20px;">CiviCore Portal</h2>
           <p style="margin:6px 0 0;opacity:.9;">Complaint submission confirmation</p>
         </div>
         <div style="padding:24px;color:#374151">
@@ -154,7 +154,7 @@ const sendAdminNewComplaintEmail = async (adminEmail, complaint) => {
 const sendResolutionEmail = async (to, name, issueType, complaintId, adminNotes) => {
   return sendMail({
     to,
-    subject: '✅ Your Complaint Has Been Resolved — Smart City Portal',
+    subject: '✅ Your Complaint Has Been Resolved — CiviCore Portal',
     html: `
 <!DOCTYPE html>
 <html>
@@ -172,7 +172,7 @@ const sendResolutionEmail = async (to, name, issueType, complaintId, adminNotes)
           <tr>
             <td style="background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); padding: 40px 40px 30px; text-align:center;">
               <div style="font-size:40px; margin-bottom:10px;">🏙️</div>
-              <h1 style="margin:0; color:#ffffff; font-size:24px; font-weight:700; letter-spacing:-0.5px;">Smart City Portal</h1>
+              <h1 style="margin:0; color:#ffffff; font-size:24px; font-weight:700; letter-spacing:-0.5px;">CiviCore Portal</h1>
               <p style="margin:8px 0 0; color:rgba(255,255,255,0.75); font-size:14px;">Issue Reporting System</p>
             </td>
           </tr>
@@ -223,7 +223,7 @@ const sendResolutionEmail = async (to, name, issueType, complaintId, adminNotes)
               </table>
               
               <p style="margin:24px 0 0; font-size:14px; color:#9ca3af; line-height:1.6;">
-                If you still experience this issue, you can submit a new complaint through the Smart City Portal. Your continued engagement helps us serve you better.
+                If you still experience this issue, you can submit a new complaint through the CiviCore Portal. Your continued engagement helps us serve you better.
               </p>
             </td>
           </tr>
@@ -231,7 +231,7 @@ const sendResolutionEmail = async (to, name, issueType, complaintId, adminNotes)
           <!-- Footer -->
           <tr>
             <td style="background:#f8fafc; padding:24px 40px; border-top:1px solid #e2e8f0; text-align:center;">
-              <p style="margin:0; font-size:12px; color:#9ca3af;">© 2024 Smart City Portal. All rights reserved.</p>
+              <p style="margin:0; font-size:12px; color:#9ca3af;">© 2024 CiviCore Portal. All rights reserved.</p>
               <p style="margin:4px 0 0; font-size:11px; color:#c4c9d4;">This is an automated notification. Please do not reply to this email.</p>
             </td>
           </tr>
@@ -255,11 +255,11 @@ const sendStatusUpdateEmail = async (to, name, issueType, status, complaintId, a
 
   return sendMail({
     to,
-    subject: `📋 Complaint Update — ${status} | Smart City Portal`,
+    subject: `📋 Complaint Update — ${status} | CiviCore Portal`,
     html: `
         <div style="font-family:'Segoe UI',Arial,sans-serif; max-width:500px; margin:auto; background:#fff; border-radius:12px; overflow:hidden; border:1px solid #e2e8f0;">
           <div style="background:linear-gradient(135deg,#1e3a5f,#2563eb); padding:30px; text-align:center;">
-            <h2 style="margin:0; color:#fff;">🏙️ Smart City Portal</h2>
+            <h2 style="margin:0; color:#fff;">🏙️ CiviCore Portal</h2>
           </div>
           <div style="padding:30px;">
             <p style="color:#374151;">Hi <strong>${name}</strong>,</p>

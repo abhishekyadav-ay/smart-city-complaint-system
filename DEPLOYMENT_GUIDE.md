@@ -1,4 +1,4 @@
-# Quick Deployment Guide — Smart City System
+# Quick Deployment Guide — CiviCore System
 
 ## Why Page Fails to Load
 - Backend is not running or not accessible
@@ -61,7 +61,7 @@ If backend is running on `localhost:5000`, it should auto-detect.
 - Connect your GitHub repository
 
 ### 3. Configure Service
-- **Name**: `smart-city-backend`
+- **Name**: `civicore-backend`
 - **Runtime**: Node
 - **Build Command**: `npm install`
 - **Start Command**: `npm start`
@@ -70,9 +70,9 @@ If backend is running on `localhost:5000`, it should auto-detect.
 ### 4. Set Environment Variables
 Click "Environment" and add:
 ```
-MONGO_URI=mongodb+srv://smart_complaint_system:student@cluster0.lxlllrq.mongodb.net/smart-city-issue-reporting
+MONGO_URI=mongodb+srv://smart_complaint_system:student@cluster0.lxlllrq.mongodb.net/civicore-issue-reporting
 JWT_SECRET=xY7kL!9qZgpR2mBa
-ADMIN_SECRET_KEY=smart-city-init
+ADMIN_SECRET_KEY=civicore-init
 FRONTEND_URL=[Will update after frontend deploy]
 NODE_ENV=production
 ```
@@ -80,11 +80,11 @@ NODE_ENV=production
 ### 5. Deploy
 - Click "Create Web Service"
 - Wait 5-10 minutes for deployment
-- Copy the URL (e.g., `https://smart-city-backend-xxxxx.onrender.com`)
+- Copy the URL (e.g., `https://civicore-backend-xxxxx.onrender.com`)
 
 ### 6. Verify Backend
 ```
-https://smart-city-backend-xxxxx.onrender.com/api/health
+https://civicore-backend-xxxxx.onrender.com/api/health
 ```
 
 Should return `{"status":"healthy","db":"connected"}`
@@ -110,11 +110,11 @@ The file already exists with redirects. Verify:
 ```toml
 [[redirects]]
   from = "/api/*"
-  to = "https://smart-city-backend-xxxxx.onrender.com/api/:splat"
+  to = "https://civicore-backend-xxxxx.onrender.com/api/:splat"
   status = 200
 ```
 
-Replace `smart-city-backend-xxxxx.onrender.com` with your actual Render URL.
+Replace `civicore-backend-xxxxx.onrender.com` with your actual Render URL.
 
 ### 4. Deploy
 - Click "Deploy site"
@@ -139,13 +139,13 @@ Go to Render dashboard → Environment variables:
 ### Test API Directly
 ```bash
 # Health check
-curl https://smart-city-backend-xxxxx.onrender.com/api/health
+curl https://civicore-backend-xxxxx.onrender.com/api/health
 
 # Get complaints
-curl https://smart-city-backend-xxxxx.onrender.com/api/complaints
+curl https://civicore-backend-xxxxx.onrender.com/api/complaints
 
 # Get stats
-curl https://smart-city-backend-xxxxx.onrender.com/api/analytics/stats
+curl https://civicore-backend-xxxxx.onrender.com/api/analytics/stats
 ```
 
 ---
@@ -190,5 +190,5 @@ https://smart-city-xxxxxx.netlify.app
 
 Backend API at:
 ```
-https://smart-city-backend-xxxxx.onrender.com/api
+https://civicore-backend-xxxxx.onrender.com/api
 ```

@@ -1,10 +1,10 @@
 /* ==========================================
-   SMART CITY — ADMIN PANEL JS
+   CIVICORE — ADMIN PANEL JS
    ========================================== */
 
 // Resolve API base with fallbacks useful for local dev (file:// or localhost) and deployed environments.
 const API_BASE = (() => {
-  const configured = window.SMART_CITY_API_BASE || localStorage.getItem('SMART_CITY_API_BASE');
+  const configured = window.CIVICORE_API_BASE || localStorage.getItem('CIVICORE_API_BASE');
   if (configured) {
     return configured.replace(/\/$/, '');
   }
@@ -126,7 +126,7 @@ function setupLoginForm() {
     const password = document.getElementById('loginPass').value;
     const errEl = document.getElementById('loginError');
     const btn = document.getElementById('loginBtn');
-    const isHindi = localStorage.getItem('smartcity-lang') === 'hi';
+    const isHindi = localStorage.getItem('civicore-lang') === 'hi';
 
     errEl.style.display = 'none';
     btn.querySelector('.btn-text').textContent = isHindi ? 'साइन इन हो रहा है...' : 'Signing in...';
@@ -167,7 +167,7 @@ function setupLanguageSwitcher() {
   const switchers = document.querySelectorAll('.lang-switch .lang-btn');
   const translations = {
     en: {
-      'admin.loginTitle': 'SmartCity Admin',
+      'admin.loginTitle': 'CiviCore Admin',
       'admin.loginSubtitle': 'City Issue Management Portal',
       'admin.loginUserLabel': 'Admin ID or Username',
       'admin.loginUserPlaceholder': 'e.g. ADM-ABC123 or your username',
@@ -343,14 +343,14 @@ function setupLanguageSwitcher() {
     const activeTab = document.querySelector('.sidebar-link.active .link-text');
     const title = document.getElementById('topbarTitle');
     if (activeTab && title) title.textContent = activeTab.textContent;
-    localStorage.setItem('smartcity-lang', lang);
+    localStorage.setItem('civicore-lang', lang);
   };
 
   switchers.forEach((button) => {
     button.addEventListener('click', () => applyLanguage(button.dataset.lang));
   });
 
-  applyLanguage(localStorage.getItem('smartcity-lang') || 'en');
+  applyLanguage(localStorage.getItem('civicore-lang') || 'en');
 }
 
 // ── API Helper ─────────────────────────────
@@ -1024,7 +1024,7 @@ function statusBadge(status) {
   return `<span class="status-badge ${cls}" data-status="${esc(status)}">${translateStatus(status)}</span>`;
 }
 
-function translateStatus(status, lang = localStorage.getItem('smartcity-lang') || 'en') {
+function translateStatus(status, lang = localStorage.getItem('civicore-lang') || 'en') {
   if (lang !== 'hi') return status;
   return {
     Pending: 'लंबित',
@@ -1033,7 +1033,7 @@ function translateStatus(status, lang = localStorage.getItem('smartcity-lang') |
   }[status] || status;
 }
 
-function getAdminRoleLabel(lang = localStorage.getItem('smartcity-lang') || 'en') {
+function getAdminRoleLabel(lang = localStorage.getItem('civicore-lang') || 'en') {
   const role = document.getElementById('adminRole')?.dataset.role;
   if (lang === 'hi') {
     return role === 'super' ? 'सुपर एडमिन' : 'शहर प्रशासक';

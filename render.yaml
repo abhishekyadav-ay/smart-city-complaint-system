@@ -4,7 +4,7 @@
 
 services:
   - type: web
-    name: smart-city-api
+    name: civicore-api
     runtime: node
     region: singapore
     plan: free

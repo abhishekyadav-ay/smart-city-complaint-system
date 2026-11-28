@@ -1,10 +1,10 @@
 /* ==========================================
-   SMART CITY — PUBLIC COMPLAINT FORM JS
+   CIVICORE — PUBLIC COMPLAINT FORM JS
    ========================================== */
 
 // Resolve API base with safe fallbacks for local file, local server, or deployed hosting.
 const API_BASE = (() => {
-  const configured = window.SMART_CITY_API_BASE || localStorage.getItem('SMART_CITY_API_BASE');
+  const configured = window.CIVICORE_API_BASE || localStorage.getItem('CIVICORE_API_BASE');
   if (configured) {
     return configured.replace(/\/$/, '');
   }
@@ -679,20 +679,20 @@ function setupLanguageSwitcher() {
     btn.addEventListener('click', () => {
       const lang = btn.dataset.lang || 'en';
       switchers.forEach((b) => b.classList.toggle('active', b === btn));
-      localStorage.setItem('smartcity-lang', lang);
+      localStorage.setItem('civicore-lang', lang);
       applyTranslations(lang);
     });
   });
 
-  applyTranslations(localStorage.getItem('smartcity-lang') || 'en');
+  applyTranslations(localStorage.getItem('civicore-lang') || 'en');
   document.querySelectorAll('.lang-switch .lang-btn').forEach((btn) => {
-    if ((localStorage.getItem('smartcity-lang') || 'en') === btn.dataset.lang) {
+    if ((localStorage.getItem('civicore-lang') || 'en') === btn.dataset.lang) {
       btn.classList.add('active');
     }
   });
 
-  const currentLang = localStorage.getItem('smartcity-lang') || 'en';
-  localStorage.setItem('smartcity-lang', currentLang);
+  const currentLang = localStorage.getItem('civicore-lang') || 'en';
+  localStorage.setItem('civicore-lang', currentLang);
 }
 
 // ── Tracking Functionality ───────────────
